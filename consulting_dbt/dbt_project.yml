@@ -1,0 +1,16 @@
+name: consulting_dbt
+version: "1.0.0"
+profile: consulting_dbt
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  consulting_dbt:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+flags:
+  send_anonymous_usage_stats: false

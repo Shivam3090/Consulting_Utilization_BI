@@ -1,0 +1,7 @@
+consulting_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/consulting.duckdb
+      threads: 4

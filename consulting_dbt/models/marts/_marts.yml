@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: dim_consultant
+    description: One row per consultant
+    columns:
+      - name: consultant_id
+        data_tests: [unique, not_null]
+
+  - name: dim_project
+    description: One row per project
+    columns:
+      - name: project_id
+        data_tests: [unique, not_null]
+
+  - name: fct_consultant_month
+    description: >
+      Capacity, billable hours, billed value and labour cost per consultant per month.
+      Utilization = billable_hours / available_hours.
+      Realization = billed_value / standard_value.
+      Gross margin = (billed_value - labour_cost) / billed_value.
+    columns:
+      - name: consultant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_consultant')
+                field: consultant_id
+
+  - name: fct_project_month
+    description: Billed value and discount given per project per month
+    columns:
+      - name: project_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_project')
+                field: project_id

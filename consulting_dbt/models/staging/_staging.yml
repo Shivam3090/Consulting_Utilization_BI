@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_consultants
+    description: One clean row per consultant
+    columns:
+      - name: consultant_id
+        data_tests: [unique, not_null]
+      - name: city
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Toronto", "Montreal", "Vancouver", "Calgary", "Ottawa"]
+      - name: level
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Analyst", "Consultant", "Senior Consultant", "Manager", "Director"]
+
+  - name: stg_projects
+    description: One clean row per project
+    columns:
+      - name: project_id
+        data_tests: [unique, not_null]
+
+  - name: stg_timesheets
+    description: Cleaned timesheets, one row per consultant, month and project
+    columns:
+      - name: project_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_projects')
+                field: project_id
+      - name: consultant_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_consultants')
+                field: consultant_id
+      - name: billable_hours
+        data_tests: [not_null]
+
+  - name: stg_timesheets_rejected
+    description: Raw timesheet rows removed during cleaning, with the reason
