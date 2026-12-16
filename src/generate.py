@@ -190,6 +190,7 @@ def main():
 
     out = Path("data/raw")
     out.mkdir(parents=True, exist_ok=True)
+    Path("data/marts").mkdir(parents=True, exist_ok=True)
     consultants.to_csv(out / "consultants.csv", index=False)
     projects.to_csv(out / "projects.csv", index=False)
     timesheets.to_csv(out / "timesheets.csv", index=False)
