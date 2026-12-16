@@ -4,5 +4,5 @@ __pycache__/
 *.duckdb
 target/
 logs/
-dbt_packages/pi
+dbt_packages/
 .user.yml
