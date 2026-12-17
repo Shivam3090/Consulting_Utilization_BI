@@ -25,7 +25,7 @@ Because labour is a fixed cost, every recovered dollar is margin.
 
 ## What it is worth
 | Share captured | Extra margin | Gross margin |
-||---|---|---|
+|---|---|---|
 | 25% (cautious) | $1.0M | 37.5% |
 | 50% (plan) | $1.9M | 38.4% |
 | 100% (ceiling) | $3.9M | 40.2% |
